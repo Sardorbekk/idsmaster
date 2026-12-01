@@ -1,5 +1,7 @@
 # AI-Qalqon — AI-based network attack detection and response
 
+this is my master dessertation work
+
 Master's thesis project: a program that uses artificial intelligence to detect network attacks and respond to them.
 
 ## Folders
