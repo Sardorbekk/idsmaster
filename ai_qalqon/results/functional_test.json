@@ -1,0 +1,27 @@
+{
+ "packets": 1320,
+ "records": 840,
+ "flags": {
+  "SF": 40,
+  "S0": 600,
+  "REJ": 200
+ },
+ "verdicts": {
+  "SYN flood manbasi": {
+   "Normal": 3,
+   "Anomaly": 6,
+   "DoS": 591
+  },
+  "Skanerlovchi manba": {
+   "Probe": 200
+  },
+  "Qonuniy mijozlar, hujumgacha": {
+   "Normal": 16
+  },
+  "Qonuniy mijozlar, hujum paytida va undan keyin": {
+   "Normal": 6,
+   "Anomaly": 2,
+   "Probe": 16
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "threads": 2,
+ "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+ "models": [
+  {
+   "model": "dnn",
+   "params": 73861,
+   "single_ms": 0.2049999893642962,
+   "batch256_per_flow_ms": 0.0020542968286463292,
+   "throughput": 486784.5707861731
+  },
+  {
+   "model": "cnn",
+   "params": 13925,
+   "single_ms": 0.3310999891255051,
+   "batch256_per_flow_ms": 0.008333593655152072,
+   "throughput": 119996.25148290866
+  },
+  {
+   "model": "cnn_lstm",
+   "params": 39685,
+   "single_ms": 0.6467999774031341,
+   "batch256_per_flow_ms": 0.031278515621124825,
+   "throughput": 31970.82662466955
+  },
+  {
+   "model": "autoencoder",
+   "params": 20937,
+   "single_ms": 0.21239998750388622,
+   "batch256_per_flow_ms": 0.001277734327231883,
+   "throughput": 782635.3089898007
+  }
+ ],
+ "pipeline": [
+  {
+   "batch": 1,
+   "per_flow_ms": 1.547528000010061,
+   "throughput": 646.1918621139641
+  },
+  {
+   "batch": 32,
+   "per_flow_ms": 0.053333642583197616,
+   "throughput": 18749.891279974996
+  },
+  {
+   "batch": 256,
+   "per_flow_ms": 0.009615527346795716,
+   "throughput": 103998.45623997321
+  },
+  {
+   "batch": 1024,
+   "per_flow_ms": 0.005310644539235909,
+   "throughput": 188301.06074918716
+  }
+ ],
+ "predict_ms_256": 72.11049998295493,
+ "graph_ms_256": 0.6488000217359513,
+ "stage_ms_256": {
+  "prep": 1.1599999852478504,
+  "models": 0.6068999937269837,
+  "decide": 0.13440000475384295
+ },
+ "test_set_seconds": 0.2124801000172738
+}

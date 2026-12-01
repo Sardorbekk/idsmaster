@@ -1,0 +1,9 @@
+Traffic,Flows,Source IPs,Correctly classified,Flagged or stopped,IPs blocked,Seconds to first block
+Normal,4033,300,0.9988,0.0121,0,
+DDoS,448,30,1.0000,1.0000,30,0.0000
+DoS,231,2,1.0000,1.0000,2,0.0000
+PortScan,314,1,0.5000,1.0000,1,0.0000
+BruteForce,112,1,1.0000,1.0000,1,0.0000
+WebAttack,79,1,1.0000,1.0000,1,0.0000
+Infiltration,20,1,0.4000,0.9000,1,3.0000
+Bot,73,3,1.0000,1.0000,3,0.0000

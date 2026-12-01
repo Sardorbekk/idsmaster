@@ -1,0 +1,41 @@
+DATA PREPARATION SUMMARY
+========================
+CSV files read:              8
+Rows read:                   2,830,743
+Rows with NaN/Infinity:      2,867 (removed)
+Duplicate rows:              594,712 (removed)
+Leakage columns removed:     Destination Port, Fwd Header Length.1
+Constant columns removed:    Bwd PSH Flags, Bwd URG Flags, Fwd Avg Bytes/Bulk, Fwd Avg Packets/Bulk, Fwd Avg Bulk Rate, Bwd Avg Bytes/Bulk, Bwd Avg Packets/Bulk, Bwd Avg Bulk Rate
+Classes removed (too small): -
+Max rows per class:          500000
+Final rows:                  836,492
+Final features:              68
+
+Original labels:
+Label
+BENIGN                          2273097
+DoS Hulk                         231073
+PortScan                         158930
+DDoS                             128027
+DoS GoldenEye                     10293
+FTP-Patator                        7938
+SSH-Patator                        5897
+DoS slowloris                      5796
+DoS Slowhttptest                   5499
+Bot                                1966
+Web Attack ï¿½ Brute Force         1507
+Web Attack ï¿½ XSS                  652
+Infiltration                         36
+Web Attack ï¿½ Sql Injection         21
+Heartbleed                           11
+
+Final classes:
+Label
+Normal          500000
+DoS             193756
+DDoS            128014
+BruteForce        9150
+WebAttack         2143
+PortScan          1956
+Bot               1437
+Infiltration        36

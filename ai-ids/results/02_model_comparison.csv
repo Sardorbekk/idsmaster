@@ -1,0 +1,4 @@
+Model,Accuracy,Precision (macro),Recall (macro),F1 (macro),Detection rate,False alarm rate (FPR),Train time (s),Predict time per 1000 flows (ms)
+Random Forest,0.99834,0.96984,0.93511,0.94699,0.99833,0.00153,16.26879,2.55001
+XGBoost,0.99899,0.97444,0.94197,0.95267,0.99922,0.00103,37.26471,2.50342
+Neural network (MLP),0.99246,0.92427,0.79067,0.80837,0.98872,0.00481,74.78925,0.40480

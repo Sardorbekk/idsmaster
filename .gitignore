@@ -1,0 +1,12 @@
+# Python environments and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Large public dataset (CICIDS2017) - over GitHub's 100 MB limit, download separately
+ai-ids/data/raw/
+ai-ids/data/clean.parquet
+
+# Local tool settings
+.claude/

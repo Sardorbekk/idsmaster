@@ -1,0 +1,34 @@
+Rule thresholds = P-th percentile of NORMAL training traffic
+Alarm if ANY feature is above its threshold
+
+P = 90
+  Flow Packets/s               > 24,390.24
+  Flow Bytes/s                 > 1,246,376.75
+  Total Fwd Packets            > 16.00
+  Total Backward Packets       > 14.00
+  Fwd Packet Length Max        > 537.00
+  Flow Duration                > 63,925,248.00
+
+P = 95
+  Flow Packets/s               > 41,666.67
+  Flow Bytes/s                 > 1,712,825.38
+  Total Fwd Packets            > 22.00
+  Total Backward Packets       > 22.00
+  Fwd Packet Length Max        > 1,069.05
+  Flow Duration                > 115,489,432.00
+
+P = 99
+  Flow Packets/s               > 600,000.00
+  Flow Bytes/s                 > 4,000,000.00
+  Total Fwd Packets            > 64.00
+  Total Backward Packets       > 80.01
+  Fwd Packet Length Max        > 4,380.00
+  Flow Duration                > 118,137,296.00
+
+P = 99.5
+  Flow Packets/s               > 666,666.69
+  Flow Bytes/s                 > 10,300,000.00
+  Total Fwd Packets            > 111.00
+  Total Backward Packets       > 148.00
+  Fwd Packet Length Max        > 5,840.00
+  Flow Duration                > 118,903,272.00

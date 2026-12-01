@@ -1,0 +1,4 @@
+# nft add element inet aiqalqon ratelimit { 203.0.113.66 timeout 600s }
+# nft add element inet aiqalqon blocklist { 203.0.113.66 timeout 600s }
+# nft add element inet aiqalqon ratelimit { 203.0.113.77 timeout 600s }
+# nft add element inet aiqalqon blocklist { 203.0.113.77 timeout 600s }

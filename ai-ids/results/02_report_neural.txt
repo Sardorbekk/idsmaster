@@ -1,0 +1,16 @@
+Neural network (MLP)
+
+              precision    recall  f1-score   support
+
+         Bot     0.7790    0.8260    0.8018       431
+  BruteForce     0.9974    0.9694    0.9832      2745
+        DDoS     0.9986    0.9990    0.9988     38404
+         DoS     0.9907    0.9944    0.9925     58127
+Infiltration     0.7500    0.5455    0.6316        11
+      Normal     0.9924    0.9952    0.9938    150000
+    PortScan     0.9245    0.9182    0.9214       587
+   WebAttack     0.9615    0.0778    0.1439       643
+
+    accuracy                         0.9925    250948
+   macro avg     0.9243    0.7907    0.8084    250948
+weighted avg     0.9924    0.9925    0.9915    250948

@@ -1,0 +1,16 @@
+Random Forest
+
+              precision    recall  f1-score   support
+
+         Bot     0.8057    0.9142    0.8565       431
+  BruteForce     0.9978    0.9956    0.9967      2745
+        DDoS     0.9996    0.9996    0.9996     38404
+         DoS     0.9982    0.9986    0.9984     58127
+Infiltration     1.0000    0.6364    0.7778        11
+      Normal     0.9989    0.9985    0.9987    150000
+    PortScan     0.9743    0.9676    0.9709       587
+   WebAttack     0.9842    0.9705    0.9773       643
+
+    accuracy                         0.9983    250948
+   macro avg     0.9698    0.9351    0.9470    250948
+weighted avg     0.9984    0.9983    0.9984    250948

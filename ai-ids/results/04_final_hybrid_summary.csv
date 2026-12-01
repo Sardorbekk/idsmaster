@@ -1,0 +1,6 @@
+,value
+XGBoost detection rate,0.999395728493878
+XGBoost false alarm rate,0.0010666666666666667
+Hybrid detection rate,0.9994551650354638
+Hybrid false alarm rate,0.011946666666666666
+Autoencoder training time (s),11.626923300005728
