@@ -9,7 +9,9 @@ from dataclasses import dataclass, field
 
 from .detector import Verdict
 
-CLASS_WEIGHT = {"DoS": 1.0, "Probe": 1.0, "R2L": 1.0, "U2R": 2.0, "Anomaly": 0.5}
+CLASS_WEIGHT = {"DoS": 1.0, "Probe": 1.0, "R2L": 1.0, "U2R": 2.0, "Anomaly": 0.5,
+                # veb-trafik (Cloudflare rejimi) sinflari
+                "Flood": 1.5, "Scan": 1.0, "BruteForce": 1.5, "Injection": 2.0}
 
 
 @dataclass
@@ -154,7 +156,7 @@ class ResponseEngine:
                 and flow.get("src_count_2s", 0) < p.burst_conns)
 
     def _weight(self, v: Verdict, flow: dict | None = None) -> float:
-        if v.detector == "autoencoder":
+        if v.detector in ("autoencoder", "anomaly"):
             w = self.policy.anomaly_weight
         else:
             w = CLASS_WEIGHT.get(v.label, 1.0)

@@ -10,3 +10,11 @@ ai-ids/data/clean.parquet
 
 # Local tool settings
 .claude/
+
+# Cloudflare mode: secrets, site-specific model and run outputs
+.env
+*.token
+ai_qalqon/models/http_baseline.pkl
+ai_qalqon/out/cloudflare/
+ai_qalqon/out/cf_sim/
+ai_qalqon/out/cf_e2e/

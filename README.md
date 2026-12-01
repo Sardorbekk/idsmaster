@@ -9,6 +9,11 @@ Master's thesis project: a program that uses artificial intelligence to detect n
 - `ai-ids/` — earlier version with step-by-step scripts `01_prepare_data.py` … `06_demo_cli.py`. See `ai-ids/README.md`.
 - `thesis_guide_video.html` — visual guide to the thesis.
 
+## Protecting a website on shared hosting (Cloudflare mode)
+`ai_qalqon/CLOUDFLARE.md` - AI-Qalqon detects attacks in the website's traffic (read through the Cloudflare
+Analytics API) and enforces its decisions through the Cloudflare API (challenge or block an IP).
+Includes safety features: test mode by default, whitelist, emergency stop, expiring rules, `unblock-all`.
+
 ## Data
 - NSL-KDD (`ai_qalqon/data/KDDTrain+.txt`, `KDDTest+.txt`) is included.
 - CICIDS2017 CSV files (`ai-ids/data/raw/`) are **not** included because they are too large for GitHub.
