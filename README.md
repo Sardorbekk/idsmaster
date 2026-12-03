@@ -14,6 +14,10 @@ Master's thesis project: a program that uses artificial intelligence to detect n
 Analytics API) and enforces its decisions through the Cloudflare API (challenge or block an IP).
 Includes safety features: test mode by default, whitelist, emergency stop, expiring rules, `unblock-all`.
 
+For a site on your own computer/server (no Cloudflare), `ai_qalqon/PROXY.md` runs AI-Qalqon as a reverse-proxy
+guard in front of the site: every request passes through it, attacks are detected and blocked at the proxy
+(no admin rights, no Npcap). Same detector and response policy, local enforcement.
+
 ## Data
 - NSL-KDD (`ai_qalqon/data/KDDTrain+.txt`, `KDDTest+.txt`) is included.
 - CICIDS2017 CSV files (`ai-ids/data/raw/`) are **not** included because they are too large for GitHub.

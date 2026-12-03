@@ -18,3 +18,8 @@ ai_qalqon/models/http_baseline.pkl
 ai_qalqon/out/cloudflare/
 ai_qalqon/out/cf_sim/
 ai_qalqon/out/cf_e2e/
+
+ai_qalqon/out/shield/
+ai_qalqon/out/shield_smoke/
+ai_qalqon/out/proxy_e2e/
+ai_qalqon/out/dbg/

@@ -273,6 +273,31 @@ def cmd_cf_simulate(args):
           {ip: v["mode"] for ip, v in sorted(fw.rules.items())} or "yo'q")
 
 
+def cmd_proxy(args):
+    """O'z saytingiz oldida turadigan himoya darvozasi (teskari proksi)."""
+    from .alerts import AlertManager, console_channel
+    from .guard import web_policy
+    from .http_detector import HttpDetector, Thresholds
+    from .proxy import LocalFirewall, Shield, serve
+    from .responder import ResponseEngine
+
+    os.makedirs(args.out, exist_ok=True)
+    if args.enforce and not args.whitelist:
+        print("DIQQAT: --whitelist berilmagan. Sinovni o'tkazayotgan kompyuteringiz IP manzilini "
+              "oq ro'yxatga qo'shishni unutmang.")
+    fw = LocalFirewall(dry_run=not args.enforce,
+                       log_path=os.path.join(args.out, "shield_actions.log"),
+                       max_actions=args.max_actions)
+    det = HttpDetector(Thresholds(flood_rps=args.flood_rps),
+                       baseline_path=os.path.join(args.models, "http_baseline.pkl"))
+    engine = ResponseEngine(web_policy(args.whitelist, args.block_ttl), fw)
+    alerts = AlertManager(os.path.join(args.out, "alerts.jsonl"),
+                          [] if args.quiet else [console_channel])
+    shield = Shield(args.backend_url, det, engine, fw, alerts, window=args.window,
+                    enforce=args.enforce, ip_header=args.ip_header, verbose=not args.quiet)
+    serve(shield, args.host, args.port)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="aiqalqon",
                                  description="AI-Qalqon: tarmoq hujumlarini aniqlash va bartaraf etish")
@@ -343,6 +368,25 @@ def main(argv=None):
     sm.add_argument("--minutes", type=int, default=14)
     sm.add_argument("--seed", type=int, default=7)
     sm.set_defaults(func=cmd_cf_simulate)
+
+    pr = sub.add_parser("proxy", help="o'z saytingiz oldida himoya darvozasi (Cloudflare kerak emas)")
+    pr.add_argument("--backend-url", required=True,
+                    help="himoyalanadigan saytning manzili, masalan: http://172.20.28.44:8080")
+    pr.add_argument("--host", default="0.0.0.0", help="qalqon tinglaydigan manzil")
+    pr.add_argument("--port", type=int, default=8000, help="qalqon tinglaydigan port")
+    pr.add_argument("--out", default="out/shield")
+    pr.add_argument("--whitelist", nargs="*", default=[],
+                    help="hech qachon bloklanmaydigan IP/tarmoqlar (o'z kompyuteringizniki!)")
+    pr.add_argument("--enforce", action="store_true", help="haqiqatan bloklash (aks holda faqat aniqlash)")
+    pr.add_argument("--window", type=float, default=10.0, help="tahlil oynasi, s")
+    pr.add_argument("--block-ttl", type=float, default=300.0, help="birinchi blok muddati, s")
+    pr.add_argument("--flood-rps", type=float, default=8.0, help="'flood' chegarasi, so'rov/s")
+    pr.add_argument("--max-actions", type=int, default=50, help="avariya to'xtatgichi")
+    pr.add_argument("--ip-header", default=None,
+                    help="mijoz IP shu sarlavhadan olinadi (masalan X-Forwarded-For); "
+                         "faqat ishonchli old proksi ortida ishlating")
+    pr.add_argument("--quiet", action="store_true")
+    pr.set_defaults(func=cmd_proxy)
 
     args = ap.parse_args(argv)
     args.func(args)
