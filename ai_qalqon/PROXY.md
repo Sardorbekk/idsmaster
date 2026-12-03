@@ -36,7 +36,7 @@ Faraz: sizning saytingiz `http://172.20.28.44:8080` da ishlaydi.
 cd ai_qalqon
 python -m aiqalqon proxy --backend-url http://172.20.28.44:8080 --port 8000
 ```
-Endi saytga `http://<kompyuteringiz-IP>:8000` orqali kiriladi. Terminalda aniqlangan hujumlar
+Endi saytga `http://<kompyuteringiz-IP>:8000` orqali kiriladi. Jonli himoya paneli: **http://<kompyuteringiz-IP>:8000/__aiqalqon** — bu yerda real vaqtda so'rovlar soni, aniqlangan hujumlar, bloklangan IP manzillar va so'nggi hodisalar ko'rinadi (har 2 soniyada yangilanadi). Namoyish uchun aynan shu sahifani ko'rsating. Terminalda aniqlangan hujumlar
 ko'rinadi; hammasi `out/shield/alerts.jsonl` ga yoziladi. Hech kim bloklanmaydi.
 
 ### 2. Haqiqiy himoya (bloklaydi)
