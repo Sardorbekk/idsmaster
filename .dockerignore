@@ -1,0 +1,10 @@
+**/__pycache__
+**/*.pyc
+.git
+.claude
+ai-ids
+ai_qalqon/out
+ai_qalqon/models/runs
+ai_qalqon/results/runs
+ai_qalqon/data/KDDTrain+.txt
+*.html
