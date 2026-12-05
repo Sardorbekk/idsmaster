@@ -9,7 +9,7 @@ import streamlit as st
 
 import common  # noqa: F401  (yo'llarni sozlaydi)
 
-st.set_page_config(page_title="AI-Qalqon", page_icon="🛡️", layout="wide",
+st.set_page_config(page_title="AI-Qalqon - sun'iy intellekt asosidagi tarmoq himoyasi", page_icon="🛡️", layout="wide",
                    initial_sidebar_state="expanded")
 common.inject_css()
 
@@ -17,8 +17,8 @@ pages = {
     "AI-Qalqon": [
         st.Page("views/home.py", title="Bosh sahifa", icon=":material/shield:", default=True),
     ],
-    "Simulyatsiyalar": [
-        st.Page("views/network.py", title="Tarmoq himoyasi", icon=":material/lan:"),
+    "Himoya modullari": [
+        st.Page("views/network.py", title="Tarmoq hujumlarini aniqlash", icon=":material/lan:"),
         st.Page("views/web.py", title="Veb-sayt himoyasi", icon=":material/language:"),
     ],
     "Tadqiqot": [

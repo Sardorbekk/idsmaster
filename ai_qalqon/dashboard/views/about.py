@@ -5,8 +5,9 @@ import streamlit as st
 from common import hero, note
 
 hero("Tizim arxitekturasi", "Qanday ishlaydi",
-     "AI-Qalqon uch qismdan iborat: sensor (trafikdan belgilar), gibrid detektor (qaror) va "
-     "javob siyosati (chora). Har bir qism alohida almashtirilishi mumkin.")
+     "AI-Qalqon - sun'iy intellekt yordamida tarmoqqa bo'ladigan hujumlarni aniqlovchi va bartaraf "
+     "etuvchi dastur. U uch qismdan iborat: sensor (trafikdan belgilar), sun'iy intellekt asosidagi "
+     "gibrid detektor (qaror) va javob tizimi (chora). Har bir qism alohida almashtirilishi mumkin.")
 
 with st.container(border=True):
     st.markdown("### Ma'lumotlar oqimi")
@@ -64,4 +65,5 @@ st.markdown("### Ma'lumotlar to'plami")
 note("Modellar <b>NSL-KDD</b> to'plamida o'qitilgan (KDDTrain+, 125 973 yozuv) va KDDTest+ da "
      "(22 544 yozuv) baholangan. Test to'plamida o'quv qismida umuman bo'lmagan yangi hujum "
      "turlari bor - bu modelning yangi hujumlarga bardoshliligini tekshirish imkonini beradi. "
-     "Simulyatsiyada manba manzillari sun'iy beriladi: hujumchilarga 198.18.0.0/15 sinov oralig'idan.")
+     "Namoyish rejimida manba manzillari test trafigiga shartli beriladi: hujumchilarga 198.18.0.0/15 "
+     "sinov oralig'idan, qonuniy foydalanuvchilarga 10.20.0.0/16 dan.")

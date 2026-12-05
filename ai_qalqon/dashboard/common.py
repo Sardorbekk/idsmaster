@@ -160,7 +160,7 @@ def status_bar(state: str, t: float, total: float, unit: str = "s", extra: str =
         f'<span class="q-pill {cls}"><span class="q-dot"></span>{text}</span>'
         f'<span class="q-meta">{extra}</span></div>'
         f'<div class="q-progress"><div style="width:{pct:.1f}%"></div></div>'
-        f'<div class="q-meta"><span>Simulyatsiya vaqti: <code>{t:,.0f} / {total:,.0f} {unit}</code></span>'
+        f'<div class="q-meta"><span>Kuzatuv vaqti: <code>{t:,.0f} / {total:,.0f} {unit}</code></span>'
         f"<span>{pct:.0f}%</span></div>", unsafe_allow_html=True)
 
 
@@ -245,7 +245,7 @@ def load_results(name: str):
 
 @st.cache_resource(show_spinner="Veb-sayt uchun anomaliya modeli o'qitilmoqda ...")
 def web_baseline():
-    """Simulyatsiya qilingan normal kutubxona trafigida Isolation Forest modelini o'qitadi."""
+    """Kutubxona saytining normal (test) trafigida Isolation Forest modelini o'qitadi."""
     from aiqalqon.http_detector import HttpDetector, features
     from aiqalqon.http_sim import SimSource
 

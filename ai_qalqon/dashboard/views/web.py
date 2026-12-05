@@ -1,4 +1,4 @@
-"""Veb-sayt himoyasi: elektron kutubxona sayti trafigi, HTTP detektor va Cloudflare qoidalari (simulyatsiya)."""
+"""Veb-sayt himoyasi: elektron kutubxona sayti trafigi, HTTP detektor va Cloudflare qoidalari (namoyish rejimi)."""
 import altair as alt
 import pandas as pd
 import streamlit as st
@@ -84,7 +84,7 @@ def step():
 
 # --------------------------------------------------------------------------------------
 with st.sidebar:
-    st.markdown("#### Simulyatsiya sozlamalari")
+    st.markdown("#### Himoya sozlamalari")
     kinds = st.pills("Hujumlar", list(KIND_UZ), selection_mode="multi", default=list(KIND_UZ),
                      format_func=lambda k: f"{KIND_ICON[k]} {KIND_UZ[k].split(' (')[0]}")
     start = st.slider("Hujumlar boshlanadigan daqiqa", 1, 10, 3)
@@ -105,7 +105,7 @@ if "web" not in ss or ss.web["cfg"] != cfg:
     changed = "web" in ss
     reset(cfg)
     if changed:
-        st.toast("Sozlamalar qo'llandi - simulyatsiya qaytadan boshlandi.", icon="🔄")
+        st.toast("Sozlamalar qo'llandi - tahlil qaytadan boshlandi.", icon="🔄")
 w = ss.web
 
 with st.sidebar:
@@ -130,11 +130,13 @@ with st.sidebar:
         st.rerun()
     st.caption("🔒 Sinov rejimi: Cloudflare API ga hech narsa yuborilmaydi.")
 
-st.markdown("## Veb-sayt himoyasi simulyatsiyasi")
-st.caption("Elektron kutubxona sayti (40 foydalanuvchi, qidiruv roboti, faol o'quvchi) va 4 xil hujumchi. "
-           "AI-Qalqon har daqiqada trafikni tahlil qiladi va Cloudflare'da tekshiruv yoki blok qoidasini qo'yadi.")
+st.markdown("## Veb-saytni hujumlardan himoyalash")
+st.caption("AI-Qalqon har daqiqada saytga kelgan so'rovlarni har bir IP manzil bo'yicha 16 ta belgi asosida "
+           "tahlil qiladi: xulq-atvor klassifikatori ma'lum hujumlarni, sun'iy intellekt (Isolation Forest) "
+           "esa g'ayrioddiy xulqni aniqlaydi. Hujumchiga Cloudflare'da tekshiruv yoki blok qoidasi qo'yiladi. "
+           "Namoyishda elektron kutubxona sayti trafigi va 4 xil hujumchi ishlatiladi.")
 note("Haqiqiy rejimda ma'lumot Cloudflare'dan ~2 daqiqa kechikib keladi, shuning uchun reaksiya "
-     "vaqti 3-4 daqiqa. Simulyatsiya ham shu kechikishni hisobga oladi.")
+     "vaqti 3-4 daqiqa. Namoyish ham shu kechikishni hisobga oladi.")
 
 
 def view():
@@ -156,7 +158,7 @@ def view():
     status_bar(state, w["minute"], w["cfg"][0], unit="daqiqa",
                extra=f"{len(w['plan'])} ta hujum · flood chegarasi {w['cfg'][3]:.0f} so'rov/s")
     cards([
-        ("Jami so'rovlar", fmt(total), "simulyatsiya davomida", C["blue"]),
+        ("Jami so'rovlar", fmt(total), "kuzatuv davomida", C["blue"]),
         ("Hujum so'rovlari", fmt(att_total), f"<b>{100 * att_total / total:.0f}%</b> trafik" if total else "—",
          C["amber"]),
         ("Cloudflare to'xtatdi", f"{100 * stopped / att_total:.1f}%" if att_total else "—",

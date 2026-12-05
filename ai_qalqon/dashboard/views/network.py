@@ -75,7 +75,7 @@ def step(dt: float):
 # Boshqaruv paneli
 # --------------------------------------------------------------------------------------
 with st.sidebar:
-    st.markdown("#### Simulyatsiya sozlamalari")
+    st.markdown("#### Himoya sozlamalari")
     scenario = st.radio("Hujum ssenariysi", ["intensive", "slow"], horizontal=True,
                         format_func=lambda s: "⚡ Jadal" if s == "intensive" else "🐢 Sust",
                         help="Jadal: hujumchi oqimlarini qisqa vaqtda ketma-ket yuboradi. "
@@ -91,7 +91,7 @@ with st.sidebar:
         st.caption(f"{desc}  \nChegara: **{block}**, bo'sag'a: **{THR_UZ[thr]}**")
     speed = st.select_slider("Tezlik", options=[5, 10, 20, 30, 60, 120], value=30,
                              format_func=lambda v: f"{v} s / soniya",
-                             help="Har soniyada qancha simulyatsiya vaqti o'ynatiladi.")
+                             help="Har soniyada qancha kuzatuv vaqti tahlil qilinadi.")
     with st.expander("Qo'shimcha"):
         seed = st.number_input("Tasodifiy urug' (seed)", 1, 9999, 1,
                                help="Manba manzillari va vaqtlarni taqsimlash uchun.")
@@ -101,7 +101,7 @@ if "net" not in ss or ss.net["cfg"] != cfg:
     changed = "net" in ss
     reset(cfg)
     if changed:
-        st.toast("Sozlamalar qo'llandi - simulyatsiya qaytadan boshlandi.", icon="🔄")
+        st.toast("Sozlamalar qo'llandi - tahlil qaytadan boshlandi.", icon="🔄")
 s = ss.net
 
 with st.sidebar:
@@ -117,11 +117,11 @@ with st.sidebar:
         else:
             s["running"] = not s["running"]
         st.rerun()
-    if c2.button("↺ Qayta", width="stretch", help="Simulyatsiyani boshidan boshlash"):
+    if c2.button("↺ Qayta", width="stretch", help="Tahlilni boshidan boshlash"):
         reset(cfg)
         st.rerun()
     if st.button("⏭ Natijani darhol hisoblash", width="stretch", disabled=s["done"],
-                 help="Simulyatsiyani kutmasdan oxirigacha hisoblaydi"):
+                 help="Butun trafikni kutmasdan tahlil qiladi"):
         with st.spinner("Hisoblanmoqda ..."):
             while not ss.net["done"]:
                 step(60.0)
@@ -131,10 +131,10 @@ with st.sidebar:
 # --------------------------------------------------------------------------------------
 # Sahifa
 # --------------------------------------------------------------------------------------
-st.markdown("## Tarmoq himoyasi simulyatsiyasi")
-st.caption("NSL-KDD test to'plamidagi 22 544 ta tarmoq oqimi real vaqtdagidek o'ynatiladi. "
-           "Gibrid detektor har bir oqimga qaror chiqaradi, javob siyosati esa hujumchilarni "
-           "cheklaydi va bloklaydi.")
+st.markdown("## Tarmoq hujumlarini aniqlash va bartaraf etish")
+st.caption("Sun'iy intellekt har bir tarmoq oqimini tahlil qiladi: DNN klassifikator hujum turini aniqlaydi, "
+           "avtoenkoder noma'lum (yangi) hujumlarni topadi, javob tizimi esa hujumchini avtomatik cheklaydi "
+           "va bloklaydi. Namoyish uchun NSL-KDD test to'plamidagi 22 544 ta tarmoq oqimi ishlatiladi.")
 
 
 def empty(msg="Boshqaruv panelidagi **▶ Boshlash** tugmasini bosing."):
@@ -189,7 +189,7 @@ def view():
                     st.markdown("### Oqimlar va qabul qilingan choralar")
                     m = h.melt("t", value_vars=list(GROUPS), var_name="Chora", value_name="Oqimlar")
                     st.altair_chart(chart(alt.Chart(m).mark_area(opacity=.85, interpolate="monotone").encode(
-                        x=alt.X("t:Q", title="Simulyatsiya vaqti, s", scale=alt.Scale(domain=[0, PERIOD])),
+                        x=alt.X("t:Q", title="Kuzatuv vaqti, s", scale=alt.Scale(domain=[0, PERIOD])),
                         y=alt.Y("Oqimlar:Q", stack=True, title="Oqimlar / qadam"),
                         color=alt.Color("Chora:N", scale=color_scale(GROUP_COLOR), title=None),
                         tooltip=["t:Q", "Chora:N", "Oqimlar:Q"]), 270), width="stretch")
@@ -208,7 +208,7 @@ def view():
             with left:
                 with st.container(border=True):
                     st.markdown("### To'xtatilgan hujumlar ulushi va bloklar soni")
-                    base = alt.Chart(h).encode(x=alt.X("t:Q", title="Simulyatsiya vaqti, s",
+                    base = alt.Chart(h).encode(x=alt.X("t:Q", title="Kuzatuv vaqti, s",
                                                        scale=alt.Scale(domain=[0, PERIOD])))
                     line = base.mark_line(color=C["teal"], strokeWidth=2.5, interpolate="monotone").encode(
                         y=alt.Y("stopped:Q", title="To'xtatilgan, %", scale=alt.Scale(domain=[0, 100]),
