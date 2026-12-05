@@ -1,11 +1,13 @@
 # AI-Qalqon — AI-based network attack detection and response
 
+**Live demo: https://ai-himoya.streamlit.app**
+
 this is my master dessertation work
 
 Master's thesis project: a program that uses artificial intelligence to detect network attacks and respond to them.
 
 ## Folders
-- `ai_qalqon/` — main, most complete version (detector, responder, Streamlit dashboard `app.py`, models, results). See `ai_qalqon/README.md`.
+- `ai_qalqon/` — main, most complete version (detector, responder, Streamlit dashboard `dashboard/`, models, results). See `ai_qalqon/README.md`.
 - `ai-ids/` — earlier version with step-by-step scripts `01_prepare_data.py` … `06_demo_cli.py`. See `ai-ids/README.md`.
 - `thesis_guide_video.html` — visual guide to the thesis.
 
@@ -25,8 +27,10 @@ guard in front of the site: every request passes through it, attacks are detecte
   then run `ai-ids/01_prepare_data.py` to rebuild `clean.parquet`.
 
 ## Run the dashboard
+Online: https://ai-himoya.streamlit.app
+
+Locally, from the repository root:
 ```
-cd ai_qalqon
-pip install -r requirements.txt
-streamlit run app.py
+pip install -r ai_qalqon/dashboard/requirements.txt
+streamlit run ai_qalqon/dashboard/app.py
 ```

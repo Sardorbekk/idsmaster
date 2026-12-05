@@ -4,6 +4,8 @@ Sun'iy intellekt asosida tarmoq hujumlarini aniqlaydigan va avtomatik bartaraf e
 Gibrid detektor: besh sinfli DNN klassifikator va faqat normal trafikda o'qitilgan avtoenkoder.
 Javob siyosati signallarni manba manzili bo'yicha jamlaydi, trafikni cheklaydi va manbani muddatli bloklaydi.
 
+**Jonli namoyish: https://ai-himoya.streamlit.app**
+
 ## Loyiha tuzilishi
 
 ```
@@ -19,7 +21,7 @@ ai_qalqon/
 │   ├── replay.py        # trafikni qayta ijro etish
 │   └── __main__.py      # buyruq satri interfeysi
 ├── experiments/         # tajriba skriptlari
-├── app.py               # namoyish paneli (Streamlit)
+├── dashboard/           # namoyish paneli (Streamlit)
 ├── data/                # KDDTrain+.txt, KDDTest+.txt
 ├── models/              # o'qitilgan modellar va bo'sag'alar
 └── results/             # tajriba natijalari, jadvallar va grafiklar
@@ -72,7 +74,9 @@ Bu faqat sinov tarmog'ida ishlatilishi kerak.
 
 ## Namoyish paneli
 
-Repozitoriy ildizidan (`idsmaster/`) ishga tushiriladi:
+Internetda: https://ai-himoya.streamlit.app
+
+Mahalliy kompyuterda repozitoriy ildizidan (`idsmaster/`) ishga tushiriladi:
 
 ```powershell
 C:\Users\User\.venvs\aiqalqon\Scripts\streamlit.exe run ai_qalqon/dashboard/app.py
@@ -83,12 +87,12 @@ Brauzerda http://localhost:8501 ochiladi. Panel sahifalari:
 | Sahifa | Mazmuni |
 |---|---|
 | Bosh sahifa | Asosiy ko'rsatkichlar va tizim qanday ishlashi |
-| Tarmoq himoyasi | KDDTest+ trafigi jonli o'ynatiladi: monitoring, hujumchilar, detektor sifati, hodisalar jurnali (CSV) |
-| Veb-sayt himoyasi | Elektron kutubxona sayti, 4 xil hujum va Cloudflare qoidalari (simulyatsiya) |
+| Tarmoq hujumlarini aniqlash | KDDTest+ trafigi jonli o'ynatiladi: monitoring, hujumchilar, detektor sifati, hodisalar jurnali (CSV) |
+| Veb-sayt himoyasi | Elektron kutubxona sayti, 4 xil hujum va Cloudflare qoidalari (sinov rejimi) |
 | Model natijalari | Modellarni taqqoslash, yangi hujumlar, javob siyosatlari, tezlik |
 | Qanday ishlaydi | Arxitektura, hujum sinflari, javob zinapoyasi, xavfsizlik choralari |
 
-Sozlamalar o'zgarishi bilan simulyatsiya avtomatik qayta boshlanadi. Panel TensorFlow'siz ishlaydi:
+Sozlamalar o'zgarishi bilan kuzatuv avtomatik qayta boshlanadi. Panel TensorFlow'siz ishlaydi:
 model chiqishlari `models/demo_scores_full.npz` faylida oldindan hisoblangan. Modellar qayta
 o'qitilsa, faylni yangilang:
 
@@ -99,7 +103,8 @@ python experiments/export_demo_scores.py
 ### Internetga joylash
 
 **Streamlit Community Cloud (bepul):** share.streamlit.io -> **Create app** -> repozitoriy
-`Sardorbekk/idsmaster`, branch `main`, **Main file path**: `ai_qalqon/dashboard/app.py`.
+`Sardorbekk/idsmaster`, branch `main`, **Main file path**: `ai_qalqon/dashboard/app.py`, Python 3.12.
+Hozirgi manzil: https://ai-himoya.streamlit.app (`main` ga har bir push dan so'ng avtomatik yangilanadi).
 Bog'liqliklar `ai_qalqon/dashboard/requirements.txt` dan, mavzu `.streamlit/config.toml` dan olinadi.
 
 **Docker (istalgan server, Render, Railway, VPS):**
