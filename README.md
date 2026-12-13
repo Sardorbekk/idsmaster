@@ -10,6 +10,8 @@ Master's thesis project: a program that uses artificial intelligence to detect n
 - `ai_qalqon/` — main, most complete version (detector, responder, Streamlit dashboard `dashboard/`, models, results). See `ai_qalqon/README.md`.
 - `ai-ids/` — earlier version with step-by-step scripts `01_prepare_data.py` … `06_demo_cli.py`. See `ai-ids/README.md`.
 - `thesis_guide_video.html` — visual guide to the thesis.
+- `DGU/` — official software registration: certificate **No. DGU 71774** (`AI-Qalqon_DGU_71774_guvohnoma.pdf`, Ministry of Justice of Uzbekistan, registered 13.12.2026) and the deposit materials submitted with the application.
+- `presentation/` — pitch deck and the transcript of the explainer video.
 
 ## Protecting a website on shared hosting (Cloudflare mode)
 `ai_qalqon/CLOUDFLARE.md` - AI-Qalqon detects attacks in the website's traffic (read through the Cloudflare

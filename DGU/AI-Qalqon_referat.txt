@@ -1,0 +1,10 @@
+Dastur nomi: “AI-Qalqon” – sun'iy intellekt asosida tarmoq hujumlarini aniqlash va avtomatik bartaraf etish dasturi
+
+REFERAT
+
+Dastur kompyuter tarmog'i va veb-sayt trafigini tahlil qilib, hujumlarni sun'iy intellekt yordamida aniqlaydi va ularga avtomatik javob beradi. Gibrid detektor besh sinfli chuqur neyron tarmoq (DNN) klassifikatori (Normal, DoS, Probe, R2L, U2R) va faqat normal trafikda o'qitilgan avtoenkoderdan iborat bo'lib, ma'lum hujumlar bilan birga yangi (noma'lum) hujumlarni ham aniqlaydi. Javob siyosati ogohlantirishlarni manba IP manzili bo'yicha jamlab, trafikni cheklaydi yoki manbani muddatli bloklaydi; sinov rejimi, oq ro'yxat va avariya to'xtatish tugmasi mavjud. Dastur jonli tarmoq, PCAP fayl, teskari proksi va Cloudflare API rejimlarida ishlaydi, natijalar Streamlit veb-panelida ko'rsatiladi.
+
+Dasturlash tili: Python 3.12 (TensorFlow/Keras, scikit-learn, Scapy, Streamlit).
+Operatsion tizim: Windows 10/11, Linux.
+Apparat talablari: x86-64 protsessor, kamida 8 GB tezkor xotira, 2 GB bo'sh disk.
+Dastur hajmi: 17 ta fayl, taxminan 2 800 qator manba kodi.
